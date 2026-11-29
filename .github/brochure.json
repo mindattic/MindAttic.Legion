@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "One model is an opinion. A panel is a decision.",
+  "summary": "MindAttic.Legion is a .NET 10 library and CLI that puts your question to a panel of LLMs, Claude, ChatGPT, Gemini, DeepSeek and more, and returns one answer with a quorum, the reasoning behind it and the dissent.",
+  "pitchTitle": "Stop trusting whichever model you happened to call",
+  "pitch": [
+    "When a misclassification, a contradiction or a bad route is expensive, one model that sounds confident is not good enough. Legion asks every provider on the panel in parallel, tallies their answers against the quorum you choose, and tells you how strong the consensus is and who disagreed.",
+    "It speaks to thirteen provider connections through one `LegionClient`, plus any self-hosted OpenAI-compatible endpoint such as Ollama or vLLM. Ask for a Low, Medium or High tier and the catalog resolves the concrete model, so model-version churn stops being your problem. Failed voters are refilled from the providers still answering, so a panel never drops below quorum because one API had a bad minute.",
+    "Use it as a library, `services.AddLLMVoting(...)` and `VoteAsync`, `DecideAsync` or scoring, or as `legion.exe`, which lets a blocked coding agent get an architect-grade decision from the panel instead of waiting on a human."
+  ],
+  "audience": [
+    { "title": ".NET developers making high-stakes calls", "text": "Classification, routing and judgement steps get a voted answer with confidence and dissent instead of a single guess." },
+    { "title": "Coding agents and their owners", "text": "`legion ask` hands a stuck Claude Code or Codex session a reasoned decision, with your repo's README and git state pulled in as context." },
+    { "title": "Writers and simulation builders", "text": "Voters can wear personas, from a bundled 1024-persona library to a fictional character's psychology, and panels can be picked for psychometric spread." },
+    { "title": "Anyone evaluating LLM output", "text": "Rubric scoring and grounded judging with citations turn \"looks fine\" into numbers and specific improvement notes." }
+  ],
+  "features": [
+    { "title": "Consensus voting", "text": "Every active provider answers in parallel; Legion returns the consensus, its strength, the reasoning and the dissenting views, under Plurality, SimpleMajority, TwoThirds or Unanimous quorum." },
+    { "title": "Decide from a fixed list", "text": "`DecideAsync(question, options)` turns a branch your code would otherwise guess at into one chosen option with a confidence." },
+    { "title": "Rubric scoring", "text": "Score work from 1 to 10 on each dimension, get aggregate scores, the weakest dimension and ready-to-inject improvement directives." },
+    { "title": "Thirteen providers, one client", "text": "Claude, ChatGPT, Gemini, DeepSeek, Mistral, xAI, Groq, Together AI, OpenRouter, Fireworks AI, Cohere, Kimi and Perplexity, plus an explicit-URL option for self-hosted models." },
+    { "title": "Tiers instead of model names", "text": "Ask for Low through Highest; the nine mapped providers resolve each tier to a concrete model, so your code survives model releases." },
+    { "title": "Built to survive outages", "text": "Retry with backoff, a process-wide per-provider circuit breaker, refill of failed voters and a fallback chain keep the panel at quorum." },
+    { "title": "Personas and psychometrics", "text": "Give voters personas, score them on five instruments including Big Five and HEXACO with deterministic code-side scoring, and segment results by trait." },
+    { "title": "A full CLI", "text": "`ask`, `poll`, `generate`, `vote`, `tiers`, `health` and more run the same engine with no .NET app of your own." },
+    { "title": "One shared keyring", "text": "Keys resolve per voter, then from configuration, then from the shared MindAttic.Vault credential store, so every app on the machine uses one set." }
+  ],
+  "stepsTitle": "From a question to a verdict",
+  "steps": [
+    { "title": "Ask", "text": "Send a question, optional context and a quorum, or a fixed list of options to choose from." },
+    { "title": "Fan out", "text": "Each provider on the panel answers in parallel at the tier you asked for, optionally in a persona's voice." },
+    { "title": "Refill and tally", "text": "Failed voters are replaced from the surviving providers, then the answers are tallied against the quorum." },
+    { "title": "Get the verdict", "text": "You receive the consensus, its strength, the reasoning and the dissent, ready to act on or log." }
+  ],
+  "quickstart": {
+    "title": "Your first vote",
+    "text": "Keys come from your environment or the shared credential store; never hard-code them.",
+    "lang": "csharp",
+    "code": "var services = new ServiceCollection();\nservices.AddLogging();\nservices.AddLLMVoting(new VotingConfiguration\n{\n    ApiKeys =\n    {\n        [\"claude\"] = Environment.GetEnvironmentVariable(\"ANTHROPIC_API_KEY\") ?? \"\",\n        [\"openai\"] = Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\") ?? \"\",\n    },\n    JudgeProviderId = \"claude\",\n});\nvar voting = services.BuildServiceProvider().GetRequiredService<LlmVotingService>();\nvar result = await voting.VoteAsync(\"Should Kyle take the contract?\", \"Contract details: ...\", Quorum.SimpleMajority);\nConsole.WriteLine($\"Consensus: {result.Consensus} ({result.ConsensusStrength:P0})\");"
+  },
+  "stack": ["C#", ".NET 10", "NuGet", "13 LLM providers"],
+  "ecosystem": {
+    "text": [
+      "Legion is the family's decision engine. MindAttic apps and the coding agents that build them call it when a choice is too important for one model, and its keys come from the same MindAttic.Vault keyring every other app uses.",
+      "It is deliberately portable: the library depends only on MindAttic.Vault and `Microsoft.Extensions.*`, never on a specific MindAttic application, so it drops into any `.csproj`."
+    ],
+    "related": [
+      { "name": "MindAttic.Vault", "text": "The shared API-key keyring" },
+      { "name": "ThinkTank", "text": "A Legion consumer" },
+      { "name": "MindAttic.Orchestrator", "text": "Agents that turn to Legion for decisions" }
+    ]
+  },
+  "status": {
+    "stage": "Active",
+    "headline": "Version 28 in the repo; heading for a stable nuget.org release",
+    "text": "Voting, deciding, scoring, judging, personas and the CLI are all built. The road to 28 stable is offline tests that prove the voting core, a correct health report for the default panel, current docs, and publishing 28 to nuget.org (which lists 26.0.0 today).",
+    "milestone": "MindAttic.Legion 28 stable release."
+  },
+  "callToAction": "Put a panel behind your next decision",
+  "links": [
+    { "label": "MindAttic.Legion on NuGet", "url": "https://www.nuget.org/packages/MindAttic.Legion" }
+  ],
+  "license": "MIT"
+}
