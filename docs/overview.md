@@ -892,7 +892,9 @@ The live suite has four categories:
 
 - `LiveApi` ([LiveApiIntegrationTests.cs](../MindAttic.Legion.Tests/LiveApiIntegrationTests.cs)): per-provider-and-tier connectivity cells for the trusted × Low/Medium/High matrix, a whole-matrix sanity check via `TiersCommand.ProbeMatrixAsync`, an override-versus-catalog parity guard, and low-tier smoke tests of `ask`, `poll` and `generate`.
 - `LiveKeys` ([LiveKeyValidationTests.cs](../MindAttic.Legion.Tests/LiveKeyValidationTests.cs)): checks that the shared Vault keys authenticate against each provider they exist for, data-driven over the keys currently in the store.
-- `LiveKeysTrusted`: the same, scoped to the trusted set.
+- `LiveKeysTrusted`: the same, scoped to the trusted set. The pre-commit hook (`.githooks/pre-commit`) runs this
+  category and blocks a code commit while a trusted key is dead; a commit that only touches `docs/`, Markdown or
+  `.githooks/` skips it (M.LEGN-T143), and `SKIP_LLM_KEY_CHECK=1` remains the offline bypass.
 - `LivePsychometrics` ([PsychometricLiveTests.cs](../MindAttic.Legion.Tests/PsychometricLiveTests.cs)): end-to-end persona scoring through a real provider (about 5 Opus-class calls).
 
 ```bash
