@@ -32,8 +32,8 @@ Each line is also a `tickets milestone check` on MS-18.
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | M.LEGN-T62 Core voting correctness | Offline tests for the voting core and a correct health report for the default panel | M.LEGN-T65 Default panel health (990), M.LEGN-T6 Tally, refill and judge tests (980), M.LEGN-T64 Decide, breaker and thinking tests (970) |
-| 800 | M.LEGN-T63 Release and distribution | 28 on nuget.org with current docs; CLI on the shared run menu | M.LEGN-T66 NuGet 28 publish (890), M.LEGN-T67 CLI on shared run menu (880) |
+| 900 | M.LEGN-T62 Legion is trustworthy | Voting core proven offline, a truthful health report, every credential from Vault | M.LEGN-T65 Panel health reported truthfully (990), M.LEGN-T6 Voting arithmetic proven (980), M.LEGN-T64 Decisions and breaker proven (970), M.LEGN-T129 Credentials only from Vault (900) |
+| 800 | M.LEGN-T63 Legion 28 released | The closing epic: 28 on nuget.org with current docs; legion.exe from the run menu | M.LEGN-T66 Published to nuget.org (890), M.LEGN-T67 legion.exe on the run menu (880) |
 
 Tasks: M.LEGN-T60 (health check MISSING KEY for resolver keys; fix staged, not committed), M.LEGN-T26 (Mistral 429)
 under T65; M.LEGN-T52, T53, T54 under T6; M.LEGN-T5, T9, T7 under T64; M.LEGN-T72 (README pointer), then M.LEGN-T20
@@ -67,3 +67,4 @@ consumer upgrades) are on the **Never in the product** list in [SPEC.md](SPEC.md
   new: 2 epics, 4 features, 1 task (M.LEGN-T68).
 - 2026-11-30 — MAT-T360 consolidation: 19 open → done 0, superseded 0, wont-do 0, kept 19 (M.LEGN-T61, the reset job
   ticket, left alone); spec: built 29, active 13 tasks, next milestones 9 stories (MS-133).
+- 2026-11-30 — MAT-T462 source-to-sea pass (MAT-T463): epics renamed to outcomes; M.LEGN-T129 Credentials only from Vault joins E8; M.LEGN-T60 superseded by M.LEGN-T131; MS-133's single-feature epic M.LEGN-T124 folded into M.LEGN-T114.
