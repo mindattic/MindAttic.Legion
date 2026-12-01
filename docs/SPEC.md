@@ -268,6 +268,7 @@ here.)
   - F M.LEGN-T137 Speech, image and video generation / S M.LEGN-T138 Generated media through Legion (Prose PRS-T1410 requires it)
   - F M.LEGN-T139 Callable from any client / S M.LEGN-T140 Devices call Legion (Hardware.Claudia HC-T14, HC-T34, HC-T35 require it)
   - F M.LEGN-T141 Polish and release 30 / S M.LEGN-T142 Legion 30 released (requires T138 and T140; T138 and T140 require the Legion 29 polish M.LEGN-T125)
+  - F M.LEGN-T144 Batched structured calls / S M.LEGN-T145 Products batch through Legion (proposed, for the owner: Brevity's RTB-T294 requires it; a batch of prompts with one system prompt and an output JSON schema, keys from Vault, the provider's batch API where it has one)
 
 ## 5. Non-functional requirements
 - **Platform:** .NET 10 (`net10.0`); `legion.exe` runs self-contained on Windows.
