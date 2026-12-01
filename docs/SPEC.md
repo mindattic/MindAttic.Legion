@@ -297,5 +297,5 @@ here.)
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE, code and ticket history. Built record M.LEGN-T73..T113; planned milestone MS-133 (M.LEGN-T114..T128) supersedes the reset's wont-do test tickets T4, T8, T10..T13, because the BIBLE quality bar requires that coverage for a finished feature. | MAT-T378 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 12 renamed (test-suite features named for the capability they prove; E8 "Legion is trustworthy", E9 "Legion 28 released", E10 "Legion 29: every surface proven"); single-feature epic M.LEGN-T124 closed into E10; M.LEGN-T60 superseded by M.LEGN-T131; F8.4 Credentials only from Vault (M.LEGN-T129..T131) added to the spec; 8 requires added (3 cross-repo to Vault) | MAT-T463 |
+| 2026-11-30 | MAT-T462 single-source pass: 12 renamed (test-suite features named for the capability they prove; E8 "Legion is trustworthy", E9 "Legion 28 released", E10 "Legion 29: every surface proven"); single-feature epic M.LEGN-T124 closed into E10; M.LEGN-T60 superseded by M.LEGN-T131; F8.4 Credentials only from Vault (M.LEGN-T129..T131) added to the spec; 8 requires added (3 cross-repo to Vault) | MAT-T463 |
 | 2026-11-30 | MAT-T477 owner story for Tutor, ThinkTank, Prose, Hardware.Claudia | MAT-T477 |
