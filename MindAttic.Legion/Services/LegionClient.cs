@@ -30,68 +30,36 @@ public class LegionClient
 {
     private readonly HttpClient http;
     private readonly LegionClientOptions options;
-    private readonly Func<string, string?>? keyResolver;
 
     /// <summary>
     /// Constructs a LegionClient over the supplied <see cref="HttpClient"/>.
     /// Pass a custom <paramref name="options"/> to tune retry / circuit-breaker
     /// behaviour; <c>null</c> uses <see cref="LegionClientOptions.Default"/>.
-    /// Marked <see cref="ActivatorUtilitiesConstructorAttribute"/> so DI
-    /// (specifically <c>AddHttpClient&lt;LegionClient&gt;()</c>) picks this
-    /// overload over the keyResolver-aware one when only an HttpClient is
-    /// available — without the attribute, ActivatorUtilities sees both ctors
-    /// as equally applicable and throws "Multiple constructors accepting all
-    /// given argument types have been found".
+    /// Keys for the shared-credential overloads come only from the Vault store
+    /// (<see cref="MindAtticCredentialStore"/>); callers that hold a key pass it
+    /// explicitly to the <c>apiKey</c> overloads.
     /// </summary>
-    [ActivatorUtilitiesConstructor]
     public LegionClient(HttpClient http, LegionClientOptions? options = null)
-        : this(http, options, keyResolver: null) { }
-
-    /// <summary>
-    /// Constructs a LegionClient with a custom API-key resolver. The shared-
-    /// credentials overloads (<see cref="CallAsync(string,string,string,int,double,string?,CancellationToken)"/>,
-    /// <see cref="CallChatAsync(string,IEnumerable{ChatTurn},string?,int,double,string?,CancellationToken)"/>,
-    /// and <see cref="CallWithFallbackAsync"/>) consult <paramref name="keyResolver"/>
-    /// first and fall back to <see cref="MindAtticCredentialStore.GetKey"/> when
-    /// it returns null. Lets DI hosts unify keys across <c>VotingConfiguration</c>
-    /// and direct LegionClient consumers — without a resolver, the two see
-    /// different stores.
-    /// </summary>
-    public LegionClient(HttpClient http, LegionClientOptions? options, Func<string, string?>? keyResolver)
     {
         this.http = http;
         this.options = options ?? LegionClientOptions.Default;
-        this.keyResolver = keyResolver;
     }
 
     /// <summary>
-    /// Resolves a provider's API key from the configured resolver (when set)
-    /// or the shared MindAttic credential store. Returns <c>null</c> when both
-    /// sources are empty. Equivalent to the first entry of <see cref="ResolveKeys"/>.
+    /// Resolves a provider's API key from the Vault store. Returns <c>null</c> when
+    /// none is configured. Equivalent to the first entry of <see cref="ResolveKeys"/>.
     /// </summary>
     private string? ResolveKey(string providerId) => ResolveKeys(providerId).FirstOrDefault();
 
     /// <summary>
-    /// Resolves every key configured for a provider, in priority order — the shared-
+    /// Resolves every Vault key configured for a provider, in priority order — the shared-
     /// credential overloads (<see cref="CallAsync(string,string,string,int,double,string?,CancellationToken,string?,bool)"/>,
     /// <see cref="CallChatAsync(string,IEnumerable{ChatTurn},string?,int,double,string?,CancellationToken)"/>)
     /// try each key in order (sticky failover) when more than one is configured.
-    /// Returns an empty list when no key is configured anywhere.
+    /// Returns an empty list when no key is configured.
     /// </summary>
-    /// <remarks>
-    /// <paramref name="keyResolver"/> (an app's own single-key preference, e.g. an
-    /// app-scoped Vault store) is consulted first and, when it yields a key, wins
-    /// outright — it does not participate in the shared store's pool. Only the
-    /// shared <see cref="MindAtticCredentialStore"/> tier supports multiple keys
-    /// today.
-    /// </remarks>
-    private IReadOnlyList<string> ResolveKeys(string providerId)
+    private static IReadOnlyList<string> ResolveKeys(string providerId)
     {
-        if (keyResolver is not null)
-        {
-            var resolved = keyResolver(providerId);
-            if (!string.IsNullOrWhiteSpace(resolved)) return new[] { resolved };
-        }
         var fromStore = MindAtticCredentialStore.GetKeys(providerId);
         if (fromStore.Count > 0) return fromStore.Select(k => k.Key).ToList();
 
@@ -136,7 +104,7 @@ public class LegionClient
         ["openrouter"] = "https://openrouter.ai/api/v1/chat/completions",
         ["fireworks"]  = "https://api.fireworks.ai/inference/v1/chat/completions",
         ["cohere"]     = "https://api.cohere.com/v2/chat",
-        ["kimi"]       = "https://api.moonshot.cn/v1/chat/completions",
+        ["kimi"]       = "https://api.moonshot.ai/v1/chat/completions",
         ["perplexity"] = "https://api.perplexity.ai/chat/completions",
     };
 

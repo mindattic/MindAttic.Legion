@@ -233,7 +233,7 @@ public static class LlmProviderCatalog
                 "moonshot-v1-32k",
                 "moonshot-v1-8k",
             },
-            ModelsApiEndpoint: "https://api.moonshot.cn/v1/models"),
+            ModelsApiEndpoint: "https://api.moonshot.ai/v1/models"),
 
         new("perplexity", "Perplexity", "Perplexity AI",
             DefaultModel: "sonar",
