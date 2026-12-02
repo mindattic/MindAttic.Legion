@@ -14,14 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Pulls in IConfigurationBuilder and the JSON provider so the CLI can
-         compose the %APPDATA%\MindAttic credential files / env vars and hand the
-         result to MindAtticCredentialStore.UseConfiguration. -->
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.5" />
-  </ItemGroup>
-
-  <ItemGroup>
     <InternalsVisibleTo Include="MindAttic.Legion.Tests" />
   </ItemGroup>
 

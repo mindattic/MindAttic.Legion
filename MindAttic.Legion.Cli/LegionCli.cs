@@ -1,11 +1,9 @@
 namespace MindAttic.Legion.Cli;
 
 using System.Text.Json;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using MindAttic.Legion;
 using MindAttic.Legion.Providers;
-using MindAttic.Vault.Configuration;
 
 /// <summary>
 /// Command-line entry point for the <c>legion</c> tool. Dispatches the first
@@ -27,11 +25,6 @@ public class LegionCli
             PrintUsage();
             return 0;
         }
-
-        // Wire the %APPDATA%/MindAttic credential files + env vars into the Vault
-        // credential chain. Reads consult MindAttic:Vault:LLM:* in IConfiguration,
-        // surfaced from the %APPDATA%/MindAttic/LLM/providers.json file.
-        MindAtticCredentialStore.UseConfiguration(BuildConfiguration());
 
         try
         {
@@ -59,17 +52,6 @@ public class LegionCli
             return 2;
         }
     }
-
-    /// <summary>
-    /// Build the credential-source chain handed to <see cref="MindAtticCredentialStore.UseConfiguration"/>.
-    /// The <c>%APPDATA%\MindAttic</c> credential files + environment variables (incl. the
-    /// <c>MindAttic__Vault__LLM__claude__apiKey</c> form for App Service / containers).
-    /// </summary>
-    private static IConfiguration BuildConfiguration() =>
-        new ConfigurationBuilder()
-            .AddMindAtticVaultFiles()
-            .AddEnvironmentVariables()
-            .Build();
 
     /// <summary>True when the argument is one of the help flags.</summary>
     private static bool IsHelp(string a) =>

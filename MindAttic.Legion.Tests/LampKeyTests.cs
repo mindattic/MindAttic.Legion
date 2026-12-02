@@ -31,7 +31,6 @@ public class LampKeyTests
         Environment.SetEnvironmentVariable(VaultPaths.LocalRootEnvVar, Path.Combine(root, "local"));
         Environment.SetEnvironmentVariable(LlmCredentialStore.DirectoryEnvVar, null);
         MindAtticCredentialStore.AppId = null;
-        MindAtticCredentialStore.UseConfiguration(null);
     }
 
     [TearDown]

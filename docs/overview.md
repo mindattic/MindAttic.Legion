@@ -449,9 +449,9 @@ Resolution order (see [Law M.LEGN-LAW-2](BIBLE.md#M.LEGN-LAW-2)):
 
 1. A per-voter `VoterProfile.ApiKeyOverride`.
 2. An explicit entry in `VotingConfiguration.ApiKeys`.
-3. The shared credential store: User Secrets, App Service settings or Azure Key Vault when a host has called `MindAtticCredentialStore.UseConfiguration(IConfiguration)`, falling back to the `%APPDATA%/MindAttic/LLM/providers.json` file.
+3. The shared credential store: MindAttic Vault's named keys (`%APPDATA%/MindAttic`), read from Vault only.
 
-`MindAtticCredentialStore` is a static backward-compatible facade over `MindAttic.Vault`'s `LlmCredentialStore` and `CompositeCredentialStore`; new code may inject those types via DI instead. The CLI always uses the shared store, plus environment variables for containerized deployments (for example `MindAttic__Vault__LLM__claude__apiKey`).
+`MindAtticCredentialStore` is a static facade over `MindAttic.Vault`. It reads no .NET configuration or environment-variable keys; only the `MINDATTIC_LLM_CREDENTIALS` test-folder redirect is honoured. The CLI uses the same store.
 
 ### Per-project panels
 
