@@ -116,8 +116,9 @@ public class LlmHealthCheck
                           DefaultModel: "", DashboardUrl: "", KeysUrl: "",
                           AvailableModels: Array.Empty<string>());
 
-        var key = MindAtticCredentialStore.GetKey(providerId);
-        if (string.IsNullOrWhiteSpace(key))
+        // Ask the client, not the shared store: it also consults its own keyResolver,
+        // so a host whose keys live only there is not reported as missing a key.
+        if (!client.IsProviderConfigured(providerId))
         {
             return new LlmHealthResult(
                 ProviderId: info.Id,
