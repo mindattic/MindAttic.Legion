@@ -18,7 +18,7 @@ connections, a trusted default set of nine) into one trustworthy answer by votin
 quorum, failover, personas and psychometric profiles. It is for the MindAttic apps and coding agents that need a
 decision they cannot afford to get wrong. The finished product is Legion 29: every capability below built, every
 public surface proven by offline NUnit tests, published on nuget.org and `C:\LocalNuGet` with `legion.exe` deployed to
-`R:\MindAttic\Apps\MindAttic.Legion`, and docs that describe exactly what ships.
+`<Release folder>\MindAttic.Legion`, and docs that describe exactly what ships.
 
 ## 2. Scope boundary
 ### 2.1 In the product
@@ -220,8 +220,8 @@ truth, and it gets every credential from Vault.
 
 #### F9.2 legion.exe on the run menu — M.LEGN-T67 — MS-18 (880)
 - **S9.2.1 run.ps1 deploy** — M.LEGN-T58 (task)
-  As the owner, I want `run.ps1`/`run.bat` over the shared `deploy-lib.ps1` to publish Debug and Release to
-  `R:\MindAttic\Apps\MindAttic.Legion`, so that `legion.exe` is installed like every other app.
+  As the owner, I want `run.ps1`/`run.bat` over the shared `deploy-lib.ps1` to deploy the Release build to
+  `<Release folder>\MindAttic.Legion`, so that `legion.exe` is installed like every other app.
 
 ### E10. Legion 29: every surface proven — M.LEGN-T114 — MS-133 (priority 700)
 The finished library: every public surface proven offline with fakes (BIBLE quality bar §8), then polished,
@@ -254,8 +254,8 @@ here.)
 - **S11.1.1 Docs match 29** — M.LEGN-T126
   As a consumer, I want `docs/overview.md` and BIBLE §6 to describe 29 exactly, so that what I read is what ships.
 - **S11.1.2 Publish Legion 29** — M.LEGN-T127 (requires T126 and F10.1-F10.3)
-  As a consumer, I want MindAttic.Legion 29.0.0 on nuget.org and `C:\LocalNuGet`, with `legion.exe` 29 on
-  `R:\MindAttic\Apps`, so that every repo can move to the finished library.
+  As a consumer, I want MindAttic.Legion 29.0.0 on nuget.org and `C:\LocalNuGet`, with `legion.exe` 29 in
+  the Release folder, so that every repo can move to the finished library.
 - **S11.1.3 Owner sign-off on 29** — M.LEGN-T128 (requires T127; owner-only)
   As the owner, I want to run `legion health` and a `legion ask` on 29 and see every trusted provider answer, so that
   the finished product is accepted.

@@ -16,7 +16,7 @@ for the MindAttic apps and coding agents that need a decision they cannot afford
 ## 2. The milestone: MindAttic.Legion 28 stable release {#milestone}
 - **Milestone:** MS-18, "MindAttic.Legion 28 stable release"
 - **Published means:** the `MindAttic.Legion` 28.x package on nuget.org and in `C:\LocalNuGet`, and `legion.exe`
-  deployed through the shared run menu to `R:\MindAttic\Apps\MindAttic.Legion\{Debug,Release}`.
+  deployed through the shared run menu to `<Release folder>\MindAttic.Legion`.
 - **The natural stopping point:** the repo is at 28.0.0 but nuget.org still has 26.0.0 and the consumers are spread
   over 22 to 28. When 28 is published, its core voting logic (tally, refill, judge, decide, circuit breaker) is
   proven by offline tests, the default panel reports its health correctly and the docs describe 28 as it is, Legion
@@ -26,7 +26,7 @@ for the MindAttic apps and coding agents that need a decision they cannot afford
 Each line is also a `tickets milestone check` on MS-18.
 1. build — `MindAttic.Legion.slnx` builds clean on main.
 2. exists — `MindAttic.Legion` 28.x is listed on nuget.org.
-3. exists — `R:\MindAttic\Apps\MindAttic.Legion\Release\legion.exe`.
+3. exists — `<Release folder>\MindAttic.Legion\legion.exe`.
 4. signoff — the owner runs `legion health` and a `legion ask`; every trusted-nine provider answers.
 
 ## 4. Epics, in priority order
