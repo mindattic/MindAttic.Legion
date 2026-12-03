@@ -256,14 +256,17 @@ public static class LlmProviderCatalog
     public static IEnumerable<string> AllIds => providers.Select(p => p.Id);
 
     private static readonly string[] defaultIds =
-        { "claude", "openai", "deepseek", "gemini", "xai", "cohere", "mistral", "together", "fireworks" };
+        { "claude", "openai", "deepseek", "gemini", "xai", "cohere", "together", "fireworks" };
 
     /// <summary>
     /// First-party provider set surfaced in app UIs and voted on by default —
     /// every provider with a currently-working key and catalog entry. Groq,
     /// OpenRouter, and Kimi live in <see cref="All"/> but are excluded until
     /// their stored credentials are refreshed (the keys on file are rejected
-    /// by the vendor); Perplexity is excluded because no key is configured.
+    /// by the vendor); Perplexity is excluded because no key is configured;
+    /// Mistral is excluded because its key authenticates but the account has
+    /// no API budget (402 billing_no_api_budget_configured on a live chat
+    /// call — confirmed M.LEGN-T26), so re-add it once that's resolved.
     /// Callers can still opt any of those into a panel explicitly.
     /// </summary>
     public static IReadOnlyList<LlmProviderInfo> Default

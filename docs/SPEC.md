@@ -182,9 +182,10 @@ Its votes, refills, judgements, decisions and circuit breaker are proven correct
 truth, and it gets every credential from Vault.
 
 #### F8.1 Panel health reported truthfully — M.LEGN-T65 — MS-18 (990)
-- **S8.1.2 Mistral answers or leaves the panel** — M.LEGN-T26 (task) — MS-18
+- **S8.1.2 Mistral answers or leaves the panel** — M.LEGN-T26 (task) — closed
   As an operator, I want a real Mistral call to answer (its key validated again on 2026-11-30), or Mistral dropped from
-  `DefaultIds` and LAW-5, so that every trusted provider answers.
+  `DefaultIds` and LAW-5, so that every trusted provider answers. Resolved: a live chat call authenticates but returns
+  402 `billing_no_api_budget_configured` — Mistral dropped from `DefaultIds` (now eight) and LAW-5.
 - (S8.1.1 "Health honours the key resolver", M.LEGN-T60, is superseded by S8.4.2: health resolves keys through Vault.)
 
 #### F8.4 Credentials only from Vault — M.LEGN-T129 — MS-18 (900)
