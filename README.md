@@ -1,5 +1,9 @@
 # MindAttic.Legion
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mindattic-legion/)**
+<!-- /mindattic:showcase -->
+
 .NET 10 library and CLI that turns a panel of LLMs (Claude, ChatGPT, Gemini, DeepSeek and nine more) into one answer with quorum, reasoning and dissent, for the calls you cannot afford to get wrong.
 
 [![C#](https://img.shields.io/badge/language-C%23-512BD4)](MindAttic.Legion/MindAttic.Legion.csproj) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](MindAttic.Legion/MindAttic.Legion.csproj) [![Providers](https://img.shields.io/badge/providers-13-0a7ea4)](MindAttic.Legion/Services/LlmProviderCatalog.cs) [![NuGet](https://img.shields.io/nuget/v/MindAttic.Legion)](https://www.nuget.org/packages/MindAttic.Legion) [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
